@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO with local storage</title>
+     <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  >
+
+  <link 
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  >
+   <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header class="bg-primary text-white ">
+        <h1>Todo With Localstorage</h1>
+    </header>
+    <div class="container-fluid mt-4 ">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <form id="todoForm">
+                            <input type="text" id="todoInput" class="form-control" placeholder="enter the text">
+                            <button type="submit" id="addStuBtn" class="btn btn-primary w-100 mt-1">Add Student</button>
+                            <button type="button" id="updateStuBtn" class="btn btn-primary w-100 d-none"></button>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <ul class="list-group" id="todoList"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="app.js"></script>
+    
+</body>
+</html>
