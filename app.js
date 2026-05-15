@@ -1,184 +1,143 @@
 const cl = console.log;
+const stuForm = document.getElementById('stuForm');
+const stuContainer = document.getElementById('stuContainer');
+const fnameControler = document.getElementById('fname');
+const lnameControler = document.getElementById('lname');
+const emailControler = document.getElementById('email');
+const contactControler = document.getElementById('contact');
+const addStuBtn  = document.getElementById('addStuBtn');
+const updateStuBtn = document.getElementById('updateStuBtn');
 
-let todoForm = document.getElementById('todoForm');
-
-let todoInputControl = document.getElementById('todoInput'); 
-
-let addStdBtnControl = document.getElementById('addStuBtn');
-
-let updateStuBtnControl = document.getElementById('updateStuBtn');
-
-let todoList = document.getElementById('todoList');
-
-
-// ======================================
-// GET DATA FROM LOCAL STORAGE
-// ======================================
-
-let todoArr = [];
-
-if(localStorage.getItem("todoArr")){
-
-    todoArr = JSON.parse(localStorage.getItem("todoArr"));
-
+let stuArr = [{
+  fname:'neeraj',
+  lname:'yernale',
+  email:'abc@gmail.com',
+  contact:'7709802138',
+  stuId:'1'
+},
+{
+  fname:'neeraj',
+  lname:'yernale',
+  email:'abc@gmail.com',
+  contact:'9609802138',
+  stuId:'2'
+},
+{
+  fname:'neeraj',
+  lname:'yernale',
+  email:'abc@gmail.com',
+  contact:'9509802138',
+  stuId:'3'
+}];
+if(localStorage.getItem('stuArr')){
+  stuArr=JSON.parse(localStorage.getItem('stuArr'))
 }else{
-
-    todoArr = [
-        { id: "1", todoItem: "Learn JavaScript" },
-        { id: "2", todoItem: "Build ToDo App" },
-        { id: "3", todoItem: "Practice Bootstrap" }
-    ];
-
-localStorage.setItem("todoArr",JSON.stringify(todoArr))
+  localStorage.setItem('stuArr',JSON.stringify(stuArr))
 }
+// read 
+ function createArr(arr){
+  let result='';
 
-
-// ======================================
-// READ FUNCTIONALITY
-// ======================================
-
-function templating(arr) {
-
-  let result = '';
-
-  arr.forEach(obj => {
+  arr.forEach((stu,i)=>{
 
     result += `
-      <li 
-        class="list-group-item d-flex justify-content-between align-items-center" 
-        id="${obj.id}">
+    <tr id="${stu.stuId}">
+      <td>${i+1}</td>
+      <td>${stu.fname} ${stu.lname}</td>
+      <td>${stu.email}</td>
+      <td>${stu.contact}</td>
 
-        <strong>${obj.todoItem}</strong>
+      <td>
+        <i onClick="onStuEdit(this)"
+           class="fa-solid fa-pen-to-square fa-2x text-primary"
+           role="button"></i>
+      </td>
 
-        <div>
+      <td>
+        <i onClick="onStuRemove(this)"
+           class="fa-solid fa-trash fa-2x text-danger"
+           role="button"></i>
+      </td>
 
-          <i 
-            class="fa-solid fa-pen-to-square fa-2x text-primary" 
-            role="button" 
-            onClick="onEdit(this)">
-          </i>
-
-          <i 
-            class="fa-solid fa-trash fa-2x text-danger" 
-            role="button" 
-            onClick="onRemove(this)">
-          </i>
-
-        </div>
-
-      </li>`;
+    </tr>`;
   });
 
-  todoList.innerHTML = result;
+  stuContainer.innerHTML = result;
 }
 
-templating(todoArr);
-
-
-// ======================================
-// CREATE FUNCTIONALITY
-// ======================================
-
-function onTodoSubmmit(eve){
-
-    eve.preventDefault();
-
-    let new_TODO = {
-
-        id: Date.now().toString(),
-
-        todoItem: todoInputControl.value
-    };
-
-    todoArr.push(new_TODO);
-
-    localStorage.setItem("todoArr", JSON.stringify(todoArr));
-
-    let li = document.createElement('li');
-
-    li.id = new_TODO.id;
-
-    li.className = "list-group-item d-flex justify-content-between align-items-center";
-
-    li.innerHTML = `
-        <strong>${new_TODO.todoItem}</strong>
-
-        <div>
-
-          <i 
-            class="fa-solid fa-pen-to-square fa-2x text-primary" 
-            role="button" 
-            onClick="onEdit(this)">
-          </i>
-
-          <i 
-            class="fa-solid fa-trash fa-2x text-danger" 
-            role="button" 
-            onClick="onRemove(this)">
-          </i>
-
-        </div>
-    `;
-
-    todoList.append(li);
-
-    todoForm.reset();
+createArr(stuArr);
+//  create 
+function onStuCreate(eve){
+  eve.preventDefault();
+  let new_obj={
+    fname:fnameControler.value,
+    lname:lnameControler.value,
+    email:emailControler.value,
+    contact:contactControler.value,
+    stuId:Date.now().toString()
+  };
+  stuArr.push(new_obj);
+  localStorage.setItem('stuArr',JSON.stringify(stuArr));
+  let tr= document.createElement('tr');
+  tr.id = new_obj.stuId;
+  tr.innerHTML=` <td>${stuArr.length}</td>
+    <td>${new_obj.fname} ${new_obj.lname}</td>
+    <td>${new_obj.email}</td>
+    <td>${new_obj.contact}</td>
+    <td> <i onClick ="onStuEdit(this)" class="fa-solid fa-pen-to-square fa-2x text-primary" role="button">
+</td>
+    <td><i onClick="onStuRemove(this)" class="fa-solid fa-trash fa-2x text-danger" role="button"></i>
+</td>`
+stuContainer.append(tr);
+stuForm.reset();
 }
 
-
-// ======================================
-// REMOVE FUNCTIONALITY
-// ======================================
-
-function onRemove(e){
-
-    let ld = e.closest('li').id;
-
-    let index = todoArr.findIndex(todo => {
-
-        return todo.id === ld;
-    });
-
-    todoArr.splice(index,1);
-
-    localStorage.setItem("todoArr", JSON.stringify(todoArr));
-
-    e.closest('li').remove();
+// remove 
+function onStuRemove(eve){
+  let remove_id = eve.closest('tr').id
+  let getIndex = stuArr.findIndex(stu=>{
+    return stu.stuId===remove_id;
+  });
+  stuArr.splice(getIndex,1);
+  localStorage.setItem('stuArr',JSON.stringify(stuArr))
+  eve.closest('tr').remove();
 }
+// edit 
+function onStuEdit(eve){
+  let edit_id = eve.closest('tr').id;
+  localStorage.setItem('edit_id',edit_id)
+  let edit_obj = stuArr.find(stu=>{
+    return stu.stuId === edit_id;
+  });
+  fnameControler.value=edit_obj.fname;
+  lnameControler.value = edit_obj.lname;
+  contactControler.value = edit_obj.contact;
+  emailControler.value = edit_obj.email
+  addStuBtn.classList.add('d-none');
+  updateStuBtn.classList.remove('d-none');
 
 
-// ======================================
-// EDIT FUNCTIONALITY
-// ======================================
-
-let EDIT_ID;
-
-function onEdit(e){
-
-    EDIT_ID = e.closest('li').id;
-
-    let EDIT_OBJ = todoArr.find(todo => {
-
-        return todo.id === EDIT_ID;
-    });
-
-    todoInputControl.value = EDIT_OBJ.todoItem;
-
-    addStdBtnControl.classList.add('d-none');
-
-    updateStuBtnControl.classList.remove('d-none');
 }
+function onStuUpdate(eve){
+  let update_id = localStorage.getItem('edit_id');
+  let update_obj = {
+    fname:fnameControler.value,
+    lname:lnameControler.value,
+    email:emailControler.value,
+    contact:contactControler.value
+  };
+  let getIndex=stuArr.findIndex(stu=>{
+    return stu.stuId=== update_id;
+  })
+  stuArr[getIndex]=update_obj;
+  let tr = document.getElementById(update_id).children;
+  tr[1].innerHTML=`${update_obj.fname}${update_obj.lname}`
+  tr[2].innerHTML=`${update_obj.email}`
+  tr[3].innerHTML=`${update_obj.contact}`
+  stuForm.reset();
+  addStuBtn.classList.remove('d-none');
+  updateStuBtn.classList.add('d-none');
 
-
-// ======================================
-// UPDATE FUNCTIONALITY
-// ======================================
-
-
-// ======================================
-// EVENT LISTENERS
-// ======================================
-
-todoForm.addEventListener('submit', onTodoSubmmit);
-
-updateStuBtnControl.addEventListener('click', onTodoUpdate);
+}
+stuForm.addEventListener('submit', onStuCreate);
+updateStuBtn.addEventListener('click',onStuUpdate);
